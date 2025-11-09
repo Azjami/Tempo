@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tempo — Create Account</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header style="height: 100px;">
+  <div class="logo">TEMPO</div>
+  <nav><a href="index.html#home">HOME</a><a href="index.html#solutions">SOLUTIONS</a><a href="index.html#about">ABOUT US</a><a href="signin.html">SIGN IN</a></nav>
+</header>
+
+<section class="container" style="padding-top:130px;padding-bottom: 110px; background-color: #120f40;">
+  <div class="auth-card" style="background:#4d4b70;color:var(--text);">
+    <h2 style="margin-top:0;color:white">Create new account</h2>
+    <p style="color:white">Create a new e-mail and a new password.</p>
+    <label style="display:block;margin-top:12px;color:white">New email</label>
+    <input id="newemail" placeholder="new@gmail.com" />
+    <label style="display:block;margin-top:6px;color:white">New password</label>
+    <input id="newpass" placeholder="••••••" type="password" />
+    <div style="display:flex;gap:10px;margin-top:12px">
+      <a class="btn" href="account.html" onclick="createAccount()">Next</a>
+      <a style="color: white; background-color: red; padding: 10px;margin: 1px;border: none;border-radius: 10px;" class="link" href="signin.html">Back to Login</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div><strong>TEMPO</strong><p style="margin:6px 0 0;color:rgba(255,255,255,0.8)">© 2025 Tempo</p></div>
+    <div><a href="index.html#home">Home</a></div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+function createAccount(){
+  const e = document.getElementById('newemail').value.trim();
+  const p = document.getElementById('newpass').value.trim();
+  if(!e || !p){ alert('Enter email and password'); return false; }
+  // demo: store
+  localStorage.setItem('tempo_user', JSON.stringify({email:e}));
+  alert('Account created (demo)');
+  return true;
+}
+</script>
+</body>
+</html>

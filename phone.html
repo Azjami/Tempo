@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tempo — Phone Verification</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header style="height: 100px;">
+  <div class="logo">TEMPO</div>
+  <nav><a href="index.html#home">HOME</a><a href="index.html#solutions">SOLUTIONS</a><a href="index.html#about">ABOUT US</a><a href="signin.html">SIGN IN</a></nav>
+</header>
+
+<section class="container" style="padding-top:100px; background-color: #120f40;"">
+  <div class="auth-card" style="background:#4d4b70;color:var(--text);   ">
+    <h2 style="margin-top:0;color:white">Phone verification</h2>
+    <p style="color:white">Enter your phone number and we’ll send you a verification code via SMS.</p>
+    <label style="display:block;margin-top:12px;color:white;">Phone number</label>
+    <input id="phone" placeholder="+998..." />
+    <div style="display:flex;gap:10px;margin-top:12px;">
+      <button class="btn" onclick="sendCode()">Send code</button>
+      <button style="border-radius: 10px; border: none;" class="link" onclick="sendCode()">Send code again</button>
+      <a style="color: white; background-color: red; padding: 10px;border: none;border-radius: 10px;" class="link" href="signin.html">Back to Login</a>
+    </div>
+
+    <label style="display:block;margin-top:12px;color:white">Enter code</label>
+    <input id="code" placeholder="XXXX" />
+    <div style="display:flex;gap:10px;margin-top:12px">
+      <a class="btn" href="create.html" onclick="checkCode()">Next</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div><strong>TEMPO</strong><p style="margin:6px 0 0;color:rgba(255,255,255,0.8)">© 2025 Tempo</p></div>
+    <div><a href="index.html#home">Home</a></div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+function sendCode(){ // demo: store code in localStorage
+  const phone = document.getElementById('phone').value.trim();
+  if(!phone){ alert('Enter phone'); return; }
+  const c = Math.floor(1000 + Math.random()*9000).toString();
+  localStorage.setItem('tempo_demo_code', c);
+  console.log('Demo SMS code:', c);
+  alert('Verification code sent (demo). Check console.');
+}
+function checkCode(){
+  const input = document.getElementById('code').value.trim();
+  const stored = localStorage.getItem('tempo_demo_code');
+  if(!stored){ alert('Send code first (demo)'); return false; }
+  if(input !== stored){ alert('Wrong code (demo)'); return false; }
+  return true;
+}
+</script>
+</body>
+</html>
